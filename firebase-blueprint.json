@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "products": {
+      "title": "Products",
+      "description": "Store product catalog managed by store admin",
+      "type": "collection",
+      "path": "products",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "shipUnits": { "type": "number" },
+          "price": { "type": "number" },
+          "editionMade": { "type": "number" },
+          "editionTotal": { "type": "number" },
+          "description": { "type": "string" },
+          "accent": { "type": "string" },
+          "images": { "type": "array" },
+          "sizes": { "type": "array" },
+          "sizeStock": { "type": "object" }
+        },
+        "required": ["id", "name", "price", "category"]
+      }
+    },
+    "storeContent": {
+      "title": "Store Content",
+      "description": "Customizable store text, about section, hero card, and pickup options",
+      "type": "collection",
+      "path": "storeContent",
+      "schema": {
+        "type": "object"
+      }
+    },
+    "orders": {
+      "title": "Orders",
+      "description": "Customer purchase orders",
+      "type": "collection",
+      "path": "orders",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "items": { "type": "array" },
+          "subtotal": { "type": "number" },
+          "total": { "type": "number" },
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "phone": { "type": "string" },
+          "placedAt": { "type": "string" },
+          "isPaid": { "type": "boolean" },
+          "status": { "type": "string" }
+        },
+        "required": ["id", "items", "total", "name", "placedAt"]
+      }
+    },
+    "reviews": {
+      "title": "Reviews",
+      "description": "Customer product reviews",
+      "type": "collection",
+      "path": "reviews",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "productId": { "type": "string" },
+          "author": { "type": "string" },
+          "rating": { "type": "number" },
+          "comment": { "type": "string" },
+          "date": { "type": "string" }
+        },
+        "required": ["id", "productId", "author", "rating", "comment"]
+      }
+    }
+  }
+}

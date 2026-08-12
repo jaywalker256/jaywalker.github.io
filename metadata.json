@@ -1,0 +1,6 @@
+{
+  "name": "Jay Walker Shopmart",
+  "description": "Small-batch clothing store in Kampala — shirts, denim, outerwear, and accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

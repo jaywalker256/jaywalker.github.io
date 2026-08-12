@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #f8fafc;
+    --paper: #0b1222;
+    --paper-raised: #1e293b;
+    --rule: #334155;
+    --iron: #6366f1;
+    --iron-dark: #4f46e5;
+    --moss: #10b981;
+    --steel: #94a3b8;
+    --sun: #f59e0b;
+    --grape: #818cf8;
+    --sky: #38bdf8;
+    --pink: #f43f5e;
+    --clay: #cbd5e1;
+    --sage: #34d399;
+    --stone: #64748b;
+    --dust: #475569;
+    --slate: #94a3b8;
+    --putty: #1e293b;
+    --header-bg: rgba(15, 23, 42, 0.85);
+    --badge-bg: rgba(30, 41, 59, 0.9);
+    --gradient-brand: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #a855f7 100%);
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Fraunces', serif;
+    --body: 'Work Sans', sans-serif;
+  }
+
+  html[data-theme="light"] {
+    --ink: #0f172a;
+    --paper: #f8fafc;
+    --paper-raised: #ffffff;
+    --rule: #e2e8f0;
+    --iron: #4f46e5;
+    --iron-dark: #4338ca;
+    --moss: #059669;
+    --steel: #64748b;
+    --sun: #d97706;
+    --grape: #6366f1;
+    --sky: #0284c7;
+    --pink: #e11d48;
+    --clay: #475569;
+    --sage: #10b981;
+    --stone: #94a3b8;
+    --dust: #cbd5e1;
+    --slate: #64748b;
+    --putty: #f1f5f9;
+    --header-bg: rgba(248, 250, 252, 0.88);
+    --badge-bg: rgba(241, 245, 249, 0.92);
+    --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #2563eb 50%, #7c3aed 100%);
+  }
+
+  html, body {
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Specific zoomable product image touch support */
+  .product-image-zoomable, .product-image-lightbox {
+    touch-action: manipulation pinch-zoom pan-x pan-y !important;
+  }
+}
+
+.font-display {
+  font-family: var(--display);
+}
+
+.font-mono-custom {
+  font-family: var(--mono);
+}
+
+.brand-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-brand {
+  background: var(--gradient-brand);
+  color: #ffffff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.45);
+}
+
+.btn-brand:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 25px -2px rgba(99, 102, 241, 0.6);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-receipt, .printable-receipt * {
+    visibility: visible;
+  }
+  .printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 20px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+
